@@ -9,8 +9,9 @@ import java.util.Scanner;
 public class CinemaTicket_week4_W
 {   public static void main(String [] args){
     Scanner in = new Scanner(System.in);
-    System.out.println("Enter whether the person is a \"CHILD\" , \"ADULT\" or \"SENIOR\"");
-    String age=in.nextLine();
+    System.out.println("Enter 1 if the person is a \"CHILD\" , \nEnter 2 if the person is an \"ADULT\" or \nEnter 3 if the person is\"SENIOR\"");
+    int age=in.nextInt();
+    in.nextLine();
     System.out.println("Enter the language of the movie(\"ENGLISH\" OR \"HINDI\")");
     String lang=in.nextLine();
     System.out.println("Enter whether the person is a \"STUDENT\" with his/her ID available or not (Input : EITHER \"YES\" OR \"NO\")");
@@ -19,8 +20,9 @@ public class CinemaTicket_week4_W
     String fest=in.nextLine();
     double price=0.0;
     
-    if (age=="CHILD"){
-        price=150;
+    switch (age){
+        case 1->{
+            price=150;
         if ( std == "YES"){
             price= price - ((0.2)*price);
         }
@@ -44,7 +46,7 @@ public class CinemaTicket_week4_W
         
     
     }
-    else if ( age =="ADULT"){
+    case 2 ->{
         price=250;
         if ( std == "YES"){
             price= price - ((0.2)*price);
@@ -59,6 +61,8 @@ public class CinemaTicket_week4_W
         else {
             price = price+0.0;
         }
+        
+    
     
         if(lang=="ENGLISH"){
             price=price+100;
@@ -72,7 +76,7 @@ public class CinemaTicket_week4_W
         
     
     }
-    else if ( age == "SENIOR"){
+    case 3->{
         price=200;
         if ( std == "YES"){
             price= price - ((0.2)*price);
@@ -97,8 +101,15 @@ public class CinemaTicket_week4_W
         }
         System.out.println("Your final ticket price is " +price);
         
-    
     }
+    default->{
+        System.out.println("Invalid choice");
+    
+    }}
+
+}}
+    
+    
     
     
 
@@ -115,5 +126,4 @@ public class CinemaTicket_week4_W
 
 
 
-}
-}
+
